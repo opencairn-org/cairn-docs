@@ -7,9 +7,7 @@ ISO-8601. The site version tracks the Cairn release it documents.
 ## [0.7.5] — 2026-12-05
 
 Documents Cairn core v0.7.5 with the provider workers strava v0.7.2 /
-garmin v0.7.1 (unchanged). The site releases 0.4.0 to 0.7.4 are not recorded
-here; see the [release notes](https://docs.opencairn.org/release-notes)
-and the git history.
+garmin v0.7.1 (unchanged).
 
 ### Changed
 - Release notes: 0.7.5 (the web app's banner for an unreachable server,
@@ -23,6 +21,175 @@ and the git history.
 ### Fixed
 - Build tooling: critical and high `npm audit` findings cleared by
   overriding `websocket-driver`, `cross-spawn` and `tar`.
+
+## [0.7.4] — 2026-11-27
+
+Documents Cairn core v0.7.4 (and 0.7.3, which has no snapshot of its own)
+with the provider workers strava v0.7.2 / garmin v0.7.1.
+
+### Changed
+- Release notes: 0.7.3 (Go 1.27.4 security fixes) and 0.7.4 (server streams
+  work over HTTP). The 0.7.1 and 0.7.2 entries link their frozen docs.
+- The bundled object store is Silo (`pgsty/silo`), the community-maintained
+  MinIO fork, in the Compose configurator, the Kubernetes page and the
+  storage section, since `minio/minio` can no longer be pulled. NATS follows
+  core's dev stack to 2.15.3.
+- Self-host → Overview: "Upgrading to 0.7.4" (the streaming fix, swapping
+  the MinIO image on an existing install).
+- Self-host → Docker Compose: the configurator defaults to core v0.7.4 with
+  strava v0.7.2 / garmin v0.7.1.
+- Snapshot 0.7.4.
+
+## [0.7.2] — 2026-11-07
+
+Documents Cairn core v0.7.2 with the provider workers strava v0.7.1 /
+garmin v0.7.1 (unchanged).
+
+### Changed
+- Integrations → MCP: the endpoint is an OAuth-protected resource with its
+  own protected-resource metadata; tokens must be issued for `/mcp`.
+- Integrations → OAuth: resource indicators (RFC 8707).
+- Self-host → Overview: "Upgrading to 0.7.2" (migration 00076, MCP clients
+  sign in once more).
+- Release notes: 0.7.2. Compose configurator: core v0.7.2 with the 0.7.1
+  workers.
+- Snapshot 0.7.2.
+
+## [0.7.1] — 2026-11-07
+
+Documents Cairn core v0.7.1 with the provider workers strava v0.7.1 /
+garmin v0.7.1 and the provider SDKs (Go, Python) v0.7.1.
+
+### Added
+- Architecture → Provider contract: metric event keys (data-type, reserved
+  and provider-namespaced), `value_json`, the `external_id` dedup rule, and
+  that a metric ref must name an account the result's pool serves.
+- Architecture → Workers: the published provider SDKs; "Write your own
+  provider" starts from them.
+- Using Cairn → Metrics: the Health page's All metrics section.
+
+### Changed
+- Self-host → Overview: "Upgrading to 0.7.1". Release notes: 0.7.1.
+- Snapshot 0.7.1.
+
+### Fixed
+- Compose configurator: a core-only patch offered worker images that do not
+  exist (0.6.1 asked for strava and garmin v0.6.1). Versions whose worker
+  tags differ from core's map them explicitly.
+
+## [0.7.0] — 2026-11-05
+
+Documents Cairn core v0.7.0 with the provider workers strava v0.7.0 /
+garmin v0.7.0. The first tag that includes 0.6.1, which has no tag of its
+own.
+
+### Changed
+- Architecture → Provider contract: `provider_meta` in the manifest (MUST for
+  pools that link accounts), the pre-0.5 job subjects and lookup responder
+  removed, creds reply fields, blob key rules, `import_metrics` on a
+  schedule, the webhook path is the worker key, and the pool-side OAuth
+  exchange (`cairn.oauth.<provider>.<pool>.exchange`).
+- Self-host → Configuration: object storage is required;
+  `CAIRN_STORAGE_DRIVER=none` is the opt-out. New "Choosing a store" section
+  (MinIO, Garage, managed buckets) and the CORS rule browser uploads need.
+  The configurator's "None" storage option emits the opt-out.
+- Self-host → Providers and Administration: the admin provider registry
+  endpoints, permission table, Strava webhook URL.
+- Self-host → Overview: "Upgrading to 0.7.0". Release notes: 0.7.0.
+- Snapshot 0.7.0.
+
+### Fixed
+- Build tooling: `joi` and `follow-redirects` past the audit advisories.
+
+## [0.6.1] — 2026-10-30
+
+Documents Cairn core v0.6.1 with the provider workers strava v0.6.0 /
+garmin v0.6.0 (unchanged). Not tagged; first included in the v0.7.0 tag.
+
+### Changed
+- Release notes: 0.6.1. Compose configurator: core v0.6.1.
+- The frozen 0.6.0 native-app page links the storage section
+  version-relatively.
+- Snapshot 0.6.1.
+
+## [0.6.0] — 2026-10-29
+
+Documents Cairn core v0.6.0 with the provider workers strava v0.6.0 /
+garmin v0.6.0.
+
+### Added
+- Self-host → Docker Compose: a configurator that writes
+  `docker-compose.yml` and `.env` for the chosen providers, proxy, storage,
+  worker auth and email.
+- Self-host → Administration; Using Cairn → Account & security and Health &
+  athlete metrics.
+- Clients → Native app (experimental): cairn-kmp 0.1, compatibility, install
+  channels, sign-in, what an instance needs.
+- Release notes page: one entry per core release with the worker releases,
+  upgrade pointers and changelog links; linked from the footer, the version
+  dropdown and the versions page.
+
+### Changed
+- Self-host → Providers is a category: an overview (enrollment, NATS
+  auth-callout, worker management, permission template) and one page each
+  for the Strava and Garmin workers.
+- Integrations → OAuth: per-family scopes and the device authorization grant.
+  Configuration: storage public endpoint, device grant.
+- Native segments and custom best-effort windows, reimport previews, photo
+  variants and signed content URLs.
+- Self-host → Overview: "Upgrading to 0.6.0"; image tags v0.6.0.
+- Snapshot 0.6.0.
+
+### Fixed
+- The pre-0.5 job subjects are still granted at 0.6.0; the pages no longer
+  say they were removed.
+- Titled admonitions use the `:::type[Title]` syntax, which Docusaurus 3
+  renders; fixed in every snapshot.
+
+## [0.5.1] — 2026-10-25
+
+Documents Cairn core v0.5.1 with the provider workers strava v0.5.0 /
+garmin v0.5.0 (unchanged).
+
+### Added
+- Architecture → Worker routing: job and result flows as Mermaid diagrams.
+
+### Changed
+- Sidebar categories are expanded by default.
+- License allowlist: EPL-2.0 (elkjs) and Unlicense (robust-predicates), both
+  pulled in by Mermaid.
+- Snapshot 0.5.1.
+
+## [0.5.0] — 2026-10-25
+
+Documents Cairn core v0.5.0 with the provider workers strava v0.5.0 /
+garmin v0.5.0.
+
+### Changed
+- Architecture → Provider contract, Pipeline, Workers: job routing per worker
+  pool (core ADR 0006). Jobs, results and lookups use per-pool subjects; one
+  pool is one provider app with one connection per provider account; the
+  `worker_pools` registry; per-app rate budgets via the token's `app_id`;
+  release, dataset and parser versions; the archive holds every parser
+  input; the release compatibility rule from 1.0.
+- Self-host → Providers: the pool-scoped permission template.
+- Self-host → Overview: "Upgrading to 0.5.0" (core first, migrations
+  00064–00066, re-parse of sources imported before 0.5.0).
+- Snapshot 0.5.0.
+
+## [0.4.0] — 2026-10-21
+
+Documents Cairn core v0.4.0 with the provider workers strava v0.4.0 /
+garmin v0.4.0.
+
+### Added
+- Using Cairn → Gear: provider gear, pending records, aliases.
+- Architecture → Provider contract: the `import_gear` job and GEAR events.
+
+### Changed
+- Self-host → Overview, Kubernetes, Providers: images pinned to v0.4.0;
+  "Upgrading to 0.4.0" (workers need core 0.4.0; existing gear is kept).
+- Snapshot 0.4.0.
 
 ## [0.3.6] — 2026-10-20
 

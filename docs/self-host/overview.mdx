@@ -51,6 +51,20 @@ providers, object storage, reverse proxy and worker authentication you want
 and copy the resulting `docker-compose.yml` and `.env`. Pin the image tags to
 a release rather than `latest`, and upgrade core and the workers together.
 
+## Upgrading to 0.7.5
+
+Replace the core image; there is no migration and no configuration change.
+The 0.7.2 Strava and 0.7.1 Garmin workers stay. Coming from 0.7.2 or
+earlier, follow [Upgrading to 0.7.4](#upgrading-to-074) as well, in
+particular the MinIO image change.
+
+- **The web app shows when the server is unreachable.** After a connection
+  error or a `502`, `503` or `504`, it probes `/api/version`; if that fails
+  too, it puts up a banner that retries on its own, where earlier versions
+  showed users as signed out or their lists as empty. While core restarts
+  behind a proxy, users see that banner briefly. A proxy that sends every
+  path to core, like the configurator's Caddyfile, needs no change.
+
 ## Upgrading to 0.7.4
 
 Replace the core image; there is no migration and no configuration change.

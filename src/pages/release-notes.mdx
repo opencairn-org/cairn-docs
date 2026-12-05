@@ -14,10 +14,43 @@ Since 0.3.0 core and both workers are tagged together. The worker contract
 (`cairn.worker.v1`) changes only with a core minor; a worker needs the same
 `major.minor` as core before 1.0.
 
+## 0.7.5
+
+**2026-12-03** · **Components:** cairn-core v0.7.5 (the 0.7.3 workers and
+SDKs stay) · [documentation](/)
+
+**Upgrade:** replace the core image; no migration, no configuration change.
+See [Upgrading to 0.7.5](/self-host/overview#upgrading-to-075).
+
+Thanks to [@ccronemberger](https://github.com/ccronemberger), who reported
+both fixes below and contributed the development setup work, the first
+contribution to Cairn from outside the project.
+
+- The web app tells an unreachable server apart from an empty answer. With
+  the API down it showed you as signed out, Login showed no sign-in methods,
+  and lists and stats showed their "nothing here yet" states. Every page now
+  shows one banner that retries on its own (back-off up to 30 s) and has a
+  "Retry now" button; the page reloads its data once the server answers. A
+  request that fails while the server is up shows its error where the data
+  would be.
+- Failed requests the web app used to report as success now show the
+  server's error: forgot password, reporting a user, hiding an activity, and
+  photo uploads. Settings pages whose load failed showed defaults, and saving
+  them would have overwritten the stored merge policy or quiet hours; they
+  show the error instead of the form.
+- A fresh checkout of cairn-core runs with less setup: `make run` reads
+  `dev.env`, `make dev-web` installs the web dependencies and generates the
+  protobuf stubs, and `make proto` finds its plugins without a global install.
+- Dependency updates (nats.go, goose, the AWS SDK for S3, golang-jwt) and
+  Node.js 26.14.0 in the build. The high and critical `npm audit` findings in
+  the web build tooling are cleared; neither package ships in the image.
+
+Changelog: [core](https://github.com/opencairn-org/cairn-core/blob/v0.7.5/CHANGELOG.md)
+
 ## 0.7.4
 
 **2026-11-20** · **Components:** cairn-core v0.7.4 (the 0.7.3 workers and
-SDKs stay) · [documentation](/)
+SDKs stay) · [documentation](/0.7.4/)
 
 **Upgrade:** replace the core image; no migration, no configuration change.
 A Compose file that runs the bundled `minio/minio` image needs a new image
@@ -45,7 +78,7 @@ Changelog: [core](https://github.com/opencairn-org/cairn-core/blob/v0.7.4/CHANGE
 
 **2026-11-20** · **Components:** cairn-core v0.7.3 · cairn-provider-strava
 v0.7.2 · cairn-provider-sdk-go v0.7.3 (the 0.7.1 Garmin worker and Python SDK
-stay) · [documentation](/) (no snapshot of its own, covered by 0.7.4)
+stay) · [documentation](/0.7.4/) (no snapshot of its own, covered by 0.7.4)
 
 **Upgrade:** replace the core and Strava images; no migration, no change to
 the API or the configuration.

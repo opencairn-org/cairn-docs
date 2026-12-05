@@ -4,6 +4,26 @@ All notable changes to the Cairn documentation site are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/). Dates are
 ISO-8601. The site version tracks the Cairn release it documents.
 
+## [0.7.5] — 2026-12-05
+
+Documents Cairn core v0.7.5 with the provider workers strava v0.7.2 /
+garmin v0.7.1 (unchanged). The site releases 0.4.0 to 0.7.4 are not recorded
+here; see the [release notes](https://docs.opencairn.org/release-notes)
+and the git history.
+
+### Changed
+- Release notes: 0.7.5 (the web app's banner for an unreachable server,
+  failed requests no longer shown as success, the first-run development
+  setup). The 0.7.4 and 0.7.3 entries link the frozen 0.7.4 docs.
+- Self-host → Overview: "Upgrading to 0.7.5" (the banner probes
+  `/api/version` after a `502`, `503` or `504`).
+- Self-host → Docker Compose: the configurator defaults to core v0.7.5.
+- Snapshot 0.7.5.
+
+### Fixed
+- Build tooling: critical and high `npm audit` findings cleared by
+  overriding `websocket-driver`, `cross-spawn` and `tar`.
+
 ## [0.3.6] — 2026-10-20
 
 Documents Cairn core v0.3.3 with the provider workers strava v0.3.2 / garmin

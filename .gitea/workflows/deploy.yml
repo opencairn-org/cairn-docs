@@ -1,5 +1,7 @@
-# CI — build the Docusaurus site on every branch and PR so breakage
-# is caught early. Deployment runs ONLY when a v* tag is pushed. The deploy
+# Builds and deploys the Docusaurus site when a v* tag is pushed.
+# This is a mirror: branches and pull requests are checked on GitHub
+# (.github/workflows/check.yml), so nothing is built twice.
+# The deploy
 # job is imported from johnny/build and receives the built site as an
 # artifact - it never sees this repo's source.
 #
@@ -12,15 +14,13 @@ name: Build and deploy
 
 on:
   push:
-    branches: ['**']
     tags: ['v*']
-  pull_request:
   workflow_dispatch:
 
-# Cancel superseded branch/PR builds; never cancel a tag deploy
+# Never cancel a deploy halfway
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  cancel-in-progress: false
 
 # Principle of least privilege
 permissions:

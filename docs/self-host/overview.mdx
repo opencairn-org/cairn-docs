@@ -51,6 +51,35 @@ providers, object storage, reverse proxy and worker authentication you want
 and copy the resulting `docker-compose.yml` and `.env`. Pin the image tags to
 a release rather than `latest`, and upgrade core and the workers together.
 
+## Upgrading to 0.8.0
+
+Replace the core image and both worker images together: core 0.8 only
+accepts 0.8 workers, and the 0.8 workers refuse to start against core 0.7.
+Migration 00078 runs on start (three nullable columns and one index on
+`activities`, and the new `transition` type; no downtime). There is no
+configuration change. Coming from 0.7.5, this also brings migration 00077
+of 0.7.7 (one nullable column) and the changes of 0.7.6 and 0.7.7, see the
+[release notes](/release-notes).
+
+- **Multisport.** An uploaded multisport file and a Garmin multisport
+  activity become one activity per leg. Events imported before the upgrade
+  stay as they are until the file is uploaded again or the Garmin activity
+  is fetched again. See
+  [Multisport events](/using-cairn/activities-and-heatmap#multisport-events).
+- **Uploaded files keep laps, pauses and sports**, see
+  [Importing activities](/using-cairn/import#what-an-uploaded-file-keeps).
+  Files uploaded before the upgrade are not re-read.
+- **Accounts that need a new login are flagged** (from 0.7.7). Right after
+  the upgrade, OAuth accounts whose token is already dead are flagged on
+  their next refresh, pause their syncs and send one notification email
+  each. Reconnecting the account resumes it.
+- **Migrations take turns.** Several servers or `cairn migrate` runs that
+  start at the same time wait for each other through a lock row in a new
+  `goose_lock` table; a waiting run gives up after 5 minutes.
+- **Own workers** need a release built on SDK 0.8.x. Nothing in a worker has
+  to change for multisport; see the
+  [provider contract](/architecture/provider-contract#5-results--claim-check--must).
+
 ## Upgrading to 0.7.5
 
 Replace the core image; there is no migration and no configuration change.

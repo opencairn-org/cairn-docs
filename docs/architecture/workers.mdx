@@ -45,7 +45,7 @@ provider client, the mapping and a few handlers.
 
 | SDK | Install | Template |
 |---|---|---|
-| [cairn-provider-sdk-go](https://github.com/opencairn-org/cairn-provider-sdk-go) | `go get github.com/opencairn-org/cairn-provider-sdk-go@v0.7.1` | `examples/minimal` |
+| [cairn-provider-sdk-go](https://github.com/opencairn-org/cairn-provider-sdk-go) | `go get github.com/opencairn-org/cairn-provider-sdk-go@v0.8.0` | `examples/minimal` |
 | [cairn-provider-sdk-python](https://github.com/opencairn-org/cairn-provider-sdk-python) | the wheel of a [GitHub release](https://github.com/opencairn-org/cairn-provider-sdk-python/releases), as a `[tool.uv.sources]` URL | `examples/minimal` |
 
 Both carry a test kit: a NATS server bootstrapped like core, fake core
@@ -54,8 +54,8 @@ has an end-to-end harness that runs a worker and its mock provider against a
 real core. The Strava (Go) and Garmin (Python) workers are the reference
 implementations.
 
-An SDK's major.minor follows core's: SDK 0.7.x implements the 0.7 contract,
-and a worker built on it releases as 0.7.x too.
+An SDK's major.minor follows core's: SDK 0.8.x implements the 0.8 contract,
+and a worker built on it releases as 0.8.x too.
 
 Any other language works as well: generate the `cairn.v1` +
 `cairn.worker.v1` stubs from the proto contract, implement the job loop, and

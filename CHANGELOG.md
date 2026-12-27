@@ -4,6 +4,31 @@ All notable changes to the Cairn documentation site are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/). Dates are
 ISO-8601. The site version tracks the Cairn release it documents.
 
+## [0.8.0] — 2026-12-27
+
+Documents Cairn core v0.8.0 with the provider workers strava v0.8.0 /
+garmin v0.8.0 and the SDKs v0.8.0. Covers core 0.7.6 and 0.7.7, which have
+no snapshot of their own.
+
+### Added
+- Using Cairn → Activities: "Multisport events" (one activity per leg, the
+  transition type, where events come from).
+- Using Cairn → Importing activities: "What an uploaded file keeps" (laps,
+  pauses, sport, recordings without a position, multisport files).
+- Architecture → Provider contract: the multisport fields and the transition
+  type in §5.
+- Self-host → Providers → Garmin: "Multisport".
+
+### Changed
+- Release notes: 0.8.0, 0.7.7 and 0.7.6. The 0.7.5 entry links the frozen
+  0.7.5 docs.
+- Self-host → Overview: "Upgrading to 0.8.0" (core and workers together,
+  migration 00078, accounts flagged for a new login).
+- Self-host → Docker Compose: the configurator defaults to v0.8.0 for core
+  and both workers.
+- Architecture → Workers: the SDKs at 0.8.0.
+- Snapshot 0.8.0.
+
 ## [0.7.5] — 2026-12-05
 
 Documents Cairn core v0.7.5 with the provider workers strava v0.7.2 /

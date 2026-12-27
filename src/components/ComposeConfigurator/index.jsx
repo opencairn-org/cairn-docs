@@ -166,7 +166,7 @@ function releaseTags(version) {
   return RELEASE_TAGS[version] ?? {core: tag, strava: tag, garmin: tag};
 }
 
-export default function ComposeConfigurator({defaultRelease = 'v0.7.5'}) {
+export default function ComposeConfigurator({defaultRelease = 'v0.8.0'}) {
   const version = useDocsVersion();
   const release =
     version.version === 'current'

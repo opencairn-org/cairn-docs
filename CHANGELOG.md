@@ -29,6 +29,12 @@ no snapshot of their own.
 - Architecture → Workers: the SDKs at 0.8.0.
 - Snapshot 0.8.0.
 
+### Fixed
+- Build tooling: the high `npm audit` findings published since 0.7.5
+  (GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr in `domutils`,
+  GHSA-wp8c-jm64-5g84 in `parse5`) are cleared by overriding both packages
+  to their patched versions. Neither ships in the site.
+
 ## [0.7.5] — 2026-12-05
 
 Documents Cairn core v0.7.5 with the provider workers strava v0.7.2 /

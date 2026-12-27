@@ -8,7 +8,8 @@ sidebar_position: 1
 # Native app (experimental)
 
 :::warning[Experimental]
-The native app is **pre-1.0 and view-only**. It is under active development,
+The native app is **pre-1.0 and mostly view-only**; since 0.3.0 it also
+records activities on Android. It is under active development,
 a minor release may break things, and it is not in any app store. Nothing in
 your instance depends on it: it is one more OAuth client of the server, and
 the web UI stays the complete interface. Use it if you like living on the
@@ -17,8 +18,9 @@ edge and report what breaks.
 
 **cairn-kmp** is Cairn's client for **Android, iOS, Linux, Windows and
 macOS**, written once in Kotlin Multiplatform with a Compose UI. It shows
-your activities from a cairn-core instance; imports, uploads and edits stay
-in the web UI until after 1.0. Like core it is AGPL-3.0 and lives at
+your activities from a cairn-core instance and, on Android, records new
+ones; imports from providers and most edits stay in the web UI until after
+1.0. Like core it is AGPL-3.0 and lives at
 [github.com/opencairn-org/cairn-kmp](https://github.com/opencairn-org/cairn-kmp).
 
 ## What it does today
@@ -46,11 +48,41 @@ views and notifications. They follow in the next releases, in that order,
 all read-only. Writes of any kind, admin pages and a web target are out of
 scope before 1.0.
 
+## Recording (Android, since 0.3.0)
+
+The **Record** tab records an activity with the phone's satellite position
+(the system's GPS, no Google Play services):
+
+- Choose the sport, pause and resume, tap for a lap, and finish. Distance,
+  time, pace or speed, the current lap and the ascent show while recording,
+  with a map of the track that can be put away.
+- **Multisport**: plan the sports of a recording (the triathlon is
+  ready-made: swim, transition, ride, transition, run) and move on with one
+  tap. Each sport becomes its own activity on the server, linked to the
+  others, see
+  [Multisport events](/using-cairn/activities-and-heatmap#multisport-events).
+  This needs core 0.8.0; against an older server the switch is off.
+- Recording goes on with the display off, through a foreground service with
+  a notification, and needs no connection.
+- A finished recording is uploaded as a FIT file at once, or when the server
+  can next be reached. Until the server has confirmed it, it stays on the
+  phone, where it can be sent again, exported or discarded.
+
+Uploading needs the scope `activities:write`. Whoever signed in with an
+earlier version signs in once more; the Record tab says so and keeps the
+recordings on the phone until then. Core before 0.8.0 stores a recording as
+one activity and drops its laps.
+
+Recording with the display off and its battery use are new in 0.3.0 and
+have seen little use on real phones yet; report what breaks.
+
 ## Compatibility
 
 | cairn-kmp | cairn-core |
 | --- | --- |
 | 0.1.x | 0.6.0 or later |
+| 0.2.x | 0.6.0 or later; live updates need a release after 0.7.3 |
+| 0.3.x | 0.6.0 or later; multisport and laps of recordings need 0.8.0 |
 
 The app uses only the Connect-RPC API, which core completed in 0.6.0, and
 pins the proto contract to a core release tag. Against an older core most

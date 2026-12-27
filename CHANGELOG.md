@@ -4,6 +4,13 @@ All notable changes to the Cairn documentation site are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/). Dates are
 ISO-8601. The site version tracks the Cairn release it documents.
 
+## [Unreleased]
+
+### Changed
+- Clients → Native app: recording on Android (cairn-kmp 0.3.0), the scope
+  it needs, and the compatibility rows for 0.2.x and 0.3.x. Also in the
+  0.8.0 snapshot.
+
 ## [0.8.0] — 2026-12-27
 
 Documents Cairn core v0.8.0 with the provider workers strava v0.8.0 /

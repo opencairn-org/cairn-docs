@@ -14,10 +14,114 @@ Since 0.3.0 core and both workers are tagged together. The worker contract
 (`cairn.worker.v1`) changes only with a core minor; a worker needs the same
 `major.minor` as core before 1.0.
 
+## 0.8.0
+
+**2026-12-27** · **Components:** cairn-core v0.8.0 · cairn-provider-strava
+v0.8.0 · cairn-provider-garmin v0.8.0 · cairn-provider-sdk-go v0.8.0 ·
+cairn-provider-sdk-python v0.8.0 · [documentation](/)
+
+**Upgrade:** replace the core image and both worker images together; core
+0.8 only accepts 0.8 workers. Migration 00078 runs on start (no downtime),
+no configuration change. See
+[Upgrading to 0.8.0](/self-host/overview#upgrading-to-080).
+
+- Multisport. An uploaded FIT file with several sessions or a TCX file with
+  several activities (a triathlon, a duathlon, a brick workout) becomes one
+  activity per leg instead of one activity mixing all sports. The legs are
+  linked: the activity page shows "leg 2 of 3" with links to the others, and
+  the activity list marks them with a badge. See
+  [Multisport events](/using-cairn/activities-and-heatmap#multisport-events).
+- The change-over between two legs is an activity of the new type
+  `transition`, which appears only inside its event: not in lists, totals,
+  statistics, training load, records, the heatmap, feeds, notifications or
+  federation.
+- The Garmin worker imports a multisport activity as its legs, transitions
+  included; before, it was one generic workout. The mapping is tested with a
+  synthetic fixture and has not yet run against a recorded multisport
+  activity of a real account. Strava lists the legs of a triathlon as
+  separate activities, and its import is unchanged.
+- Uploaded FIT and TCX files keep their laps. Uploaded FIT files get their
+  moving time from the pause and resume events, type and discipline from the
+  session's sport for every sport Cairn knows, and the time zone from the
+  device's clock offset. A FIT file without samples, such as an indoor
+  workout recorded without a position, becomes an activity instead of being
+  refused.
+- Fixed: imported activities of ten sports (snowboard, skate, kayak, SUP,
+  surf, golf, climb, tennis, elliptical, wheelchair) were stored as generic
+  workouts, whatever the worker sent.
+- Fixed: when two users uploaded the same file, the second upload updated
+  the first user's activity instead of creating one for the second user.
+- Fixed: uploaded files with samples that have no GPS position no longer
+  draw a line to latitude 0, longitude 0.
+- Fixed: deleting an activity for good no longer deletes an original file
+  that another activity still references.
+- Servers or `cairn migrate` runs that start at the same time no longer race
+  through the same migrations.
+- Worker contract 0.8: `multisport_group`, `multisport_leg_index` and
+  `multisport_leg_count` on `ActivitySourcePayload`, and
+  `ACTIVITY_TYPE_TRANSITION`. The Go SDK adds `fitmap.FromFITLegs`, one
+  result per session of a FIT file; the Python SDK's test kit checks the
+  three fields the way core reads them.
+- API: `Activity.multisport`, `ActivityService.ListMultisportLegs`,
+  `UploadActivityResponse.activity_ids`; REST `GET
+  /api/activities/{id}/legs` and `activity_ids` in the upload response.
+
+Changelogs: [core](https://github.com/opencairn-org/cairn-core/blob/v0.8.0/CHANGELOG.md) ·
+[strava](https://github.com/opencairn-org/cairn-provider-strava/blob/v0.8.0/CHANGELOG.md) ·
+[garmin](https://github.com/opencairn-org/cairn-provider-garmin/blob/v0.8.0/CHANGELOG.md) ·
+[sdk-go](https://github.com/opencairn-org/cairn-provider-sdk-go/blob/v0.8.0/CHANGELOG.md) ·
+[sdk-python](https://github.com/opencairn-org/cairn-provider-sdk-python/blob/v0.8.0/CHANGELOG.md)
+
+## 0.7.7
+
+**2026-12-11** · **Components:** cairn-core v0.7.7 · cairn-provider-garmin
+v0.7.3 · [documentation](/0.7.5/) (no snapshot of its own; the upgrade
+steps are part of [Upgrading to 0.8.0](/self-host/overview#upgrading-to-080))
+
+**Upgrade:** replace the core and Garmin images; migration 00077 runs on
+start (one nullable column, no downtime), no configuration change.
+
+- An OAuth account whose login can no longer be renewed is flagged as
+  needing re-authorisation: the connections page shows a "Needs reauth"
+  badge, its syncs and queued imports pause, and you get one notification.
+  Before, the flag could not be stored and the account looked healthy while
+  its imports failed. Right after upgrading, accounts whose token is already
+  dead are flagged on their next refresh.
+- Reconnecting an OAuth connection that was already linked, such as Strava,
+  saves the new login. Before, every reconnect failed with "could not save
+  token" and the account kept its old token.
+- Garmin worker 0.7.3: a job still rate-limited after about four hours of
+  waiting out Garmin's login lockout fails at once instead of being retried.
+
+Changelogs: [core](https://github.com/opencairn-org/cairn-core/blob/v0.7.7/CHANGELOG.md) ·
+[garmin](https://github.com/opencairn-org/cairn-provider-garmin/blob/v0.7.3/CHANGELOG.md)
+
+## 0.7.6
+
+**2026-12-11** · **Components:** cairn-core v0.7.6 · cairn-provider-garmin
+v0.7.2 · cairn-provider-sdk-python v0.7.2 · [documentation](/0.7.5/) (no
+snapshot of its own)
+
+**Upgrade:** replace the core and Garmin images; no migration, no
+configuration change.
+
+- Editing the login of a credential connection such as Garmin updates its
+  account too; with Garmin worker 0.7.2 the corrected login is used without
+  a worker restart. Reported by
+  [@ccronemberger](https://github.com/ccronemberger).
+- Security: built with Go 1.27.5, which fixes six standard-library
+  vulnerabilities in `net/http`, `mime/multipart` and `encoding/json`.
+- Python SDK 0.7.2: waiting out a rate limit no longer uses up a job's
+  retries.
+
+Changelogs: [core](https://github.com/opencairn-org/cairn-core/blob/v0.7.6/CHANGELOG.md) ·
+[garmin](https://github.com/opencairn-org/cairn-provider-garmin/blob/v0.7.2/CHANGELOG.md) ·
+[sdk-python](https://github.com/opencairn-org/cairn-provider-sdk-python/blob/v0.7.2/CHANGELOG.md)
+
 ## 0.7.5
 
 **2026-12-03** · **Components:** cairn-core v0.7.5 (the 0.7.3 workers and
-SDKs stay) · [documentation](/)
+SDKs stay) · [documentation](/0.7.5/)
 
 **Upgrade:** replace the core image; no migration, no configuration change.
 See [Upgrading to 0.7.5](/self-host/overview#upgrading-to-075).

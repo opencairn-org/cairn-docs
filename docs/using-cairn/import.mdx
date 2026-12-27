@@ -21,6 +21,28 @@ ingest pipeline:
 Each provider account is an **external account**; you can link multiple
 accounts of the same provider.
 
+## What an uploaded file keeps
+
+Since 0.8.0 an uploaded `.fit` or `.tcx` file keeps what the device recorded
+beyond the track:
+
+- **Laps**, shown on the activity page like those of a provider import.
+- **Pauses.** The moving time of a FIT file comes from its pause and resume
+  events; before, it equalled the elapsed time.
+- **Sport.** The sport and sub-sport of a FIT file set type and discipline
+  for every sport Cairn knows. The time zone comes from the device's clock
+  offset when the file has one.
+- **Recordings without a position.** A FIT file without samples, such as an
+  indoor workout, becomes an activity with start, duration, pauses and laps.
+  Before, it was refused.
+
+A **multisport** file, a FIT file with several sessions or a TCX file with
+several activities, becomes one activity per leg; see
+[Multisport events](/using-cairn/activities-and-heatmap#multisport-events).
+A multisport file uploaded before 0.8.0 stays one activity until you upload
+the same file again; then the first leg replaces it and the other legs are
+added.
+
 ## What happens on import
 
 Every source — worker push, file upload, or manual create — goes through the
@@ -64,7 +86,9 @@ upload in two steps: `PresignActivityUpload` returns a 15-minute PUT URL,
 the client puts the file there and `UploadActivity` ingests it. The URL
 points at the object store when `CAIRN_STORAGE_PUBLIC_ENDPOINT` is set and at
 core's own `PUT /content/{token}` otherwise, so the flow works on every
-deployment.
+deployment. Since 0.8.0 the answer lists every activity the file produced
+(`activity_ids`; `activity_id` stays the first), which is more than one for
+a multisport file.
 
 ## Removing things
 

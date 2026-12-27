@@ -48,6 +48,30 @@ map uses a key-less vector style by default; self-hosters can point the web UI
 at their own style and the snapshot renderer at their own tiles, see
 [Maps in Configuration](/self-host/configuration#maps).
 
+## Multisport events
+
+Since 0.8.0 a triathlon, a duathlon or a brick workout is one activity per
+leg, not one activity that mixes all sports. Each leg has its own type,
+distance, time, laps and map, and counts on its own in your statistics,
+records and training load.
+
+The legs stay linked. The activity page of a leg shows which leg it is
+("leg 2 of 3") with links to the others, and the activity list marks legs
+with a badge. In the API this is `Activity.multisport` and
+`ListMultisportLegs` (REST: `GET /api/activities/{id}/legs`).
+
+The change-over between two legs is an activity of the type **transition**.
+It appears only inside its event: not in the activity list, totals,
+statistics, training load, records, heatmap, feeds or notifications. It does
+not count against an upload quota and is never merged with an activity of
+another provider.
+
+Multisport events come from an uploaded file (see
+[Importing activities](/using-cairn/import#what-an-uploaded-file-keeps)) or
+from Garmin, whose worker imports a multisport activity as its legs from
+0.8.0 on. Strava lists the legs of a triathlon as separate activities
+without linking them, so they arrive as separate activities.
+
 ## Managing an activity
 
 The **Manage** page of an activity (owner only) collects the maintenance

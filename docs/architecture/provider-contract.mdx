@@ -292,6 +292,19 @@ decides. Gear is optional data: a worker MUST NOT fail or delay an activity
 import because a gear lookup failed, and `ref.user_id` must be the owner of
 `external_account_id` (core rejects a mismatch).
 
+**Multisport (0.8.0) — MAY:** a multisport event (triathlon, duathlon,
+brick workout) is one activity event per leg, each with its own `ref`
+external id. The legs share `ActivitySourcePayload.multisport_group`, any
+string that is unique per event and account, such as the provider's id of
+the event, and carry `multisport_leg_index` (from 1) and
+`multisport_leg_count`. Core links the legs by the three fields together: a
+payload with an empty group, an index below 1 or an index above the count is
+stored as an activity of its own, without an error. The change-over between
+two legs is a leg of the type `ACTIVITY_TYPE_TRANSITION`. When core asks for
+one external id (`fetch_source`) and the provider answers with an event,
+one leg MUST carry that id, so the import-queue item is settled and
+reconcile knows the id.
+
 **Publish routing — SHOULD:** results and `fetch_source` sub-jobs go to
 JetStream streams (`CAIRN_RESULTS`, `CAIRN_JOBS`) and need a JetStream
 publish with a `Nats-Msg-Id`; token, credential, presign and discover

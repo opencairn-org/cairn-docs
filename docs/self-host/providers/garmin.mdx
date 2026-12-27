@@ -72,6 +72,18 @@ gear recorded on it (one extra Garmin call per activity;
 hit Garmin's limits). Archived responses carry no gear, so activities
 imported before 0.4.0 need a reimport to get it.
 
+## Multisport
+
+Since 0.8.0 a Garmin multisport activity (triathlon, duathlon, brick
+workout) is imported as one activity per leg, transitions included; before,
+it was one generic workout. Garmin stores such an activity as a parent with
+one child per leg, and the worker fetches the children with the parent, so
+each leg costs the Garmin calls of a single activity. A multisport activity
+imported by an earlier release stays one workout until it is fetched again
+(**Manage → sources → Reimport** with a fresh fetch): its archived response
+holds no legs. See
+[Multisport events](/using-cairn/activities-and-heatmap#multisport-events).
+
 ## Configuration
 
 | Variable | Default | Notes |

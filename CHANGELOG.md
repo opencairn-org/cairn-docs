@@ -6,6 +6,11 @@ ISO-8601. The site version tracks the Cairn release it documents.
 
 ## [Unreleased]
 
+### Added
+- A snapshot for 0.8.1, which is now what the site shows at `/`: the
+  multisport block and the event page were only under "Next" before. The
+  release notes of 0.8.0 link to `/0.8.0/`.
+
 ## [0.8.1] — 2026-12-29
 
 Documents Cairn core v0.8.1 (workers and SDKs stay at v0.8.0) and the

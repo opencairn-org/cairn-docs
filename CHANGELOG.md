@@ -6,7 +6,17 @@ ISO-8601. The site version tracks the Cairn release it documents.
 
 ## [Unreleased]
 
+### Added
+- Release notes for core 0.8.1.
+- Using Cairn → Activities, "Multisport events": the block of an event in
+  the activity list and the page of an event (core 0.8.1).
+
 ### Changed
+- Self-host → Docker: the compose configurator pins core v0.8.1 with the
+  workers of v0.8.0.
+- Clients → Native app: what recording gained in cairn-kmp 0.3.2 (warm-up,
+  hints, notification actions, auto-pause, cues, data fields, Bluetooth
+  sensors, review before upload, offline map). Also in the 0.8.0 snapshot.
 - Clients → Native app: recording on Android (cairn-kmp 0.3.0), the scope
   it needs, and the compatibility rows for 0.2.x and 0.3.x. Also in the
   0.8.0 snapshot.

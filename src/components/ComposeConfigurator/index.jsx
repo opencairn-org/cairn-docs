@@ -159,6 +159,7 @@ const RELEASE_TAGS = {
   '0.7.2': {core: 'v0.7.2', strava: 'v0.7.1', garmin: 'v0.7.1'},
   '0.7.4': {core: 'v0.7.4', strava: 'v0.7.2', garmin: 'v0.7.1'},
   '0.7.5': {core: 'v0.7.5', strava: 'v0.7.2', garmin: 'v0.7.1'},
+  '0.8.1': {core: 'v0.8.1', strava: 'v0.8.0', garmin: 'v0.8.0'},
 };
 
 function releaseTags(version) {
@@ -166,7 +167,7 @@ function releaseTags(version) {
   return RELEASE_TAGS[version] ?? {core: tag, strava: tag, garmin: tag};
 }
 
-export default function ComposeConfigurator({defaultRelease = 'v0.8.0'}) {
+export default function ComposeConfigurator({defaultRelease = 'v0.8.1'}) {
   const version = useDocsVersion();
   const release =
     version.version === 'current'

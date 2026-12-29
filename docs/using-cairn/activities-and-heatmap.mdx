@@ -56,9 +56,25 @@ distance, time, laps and map, and counts on its own in your statistics,
 records and training load.
 
 The legs stay linked. The activity page of a leg shows which leg it is
-("leg 2 of 3") with links to the others, and the activity list marks legs
-with a badge. In the API this is `Activity.multisport` and
-`ListMultisportLegs` (REST: `GET /api/activities/{id}/legs`).
+("leg 2 of 3") with links to the others. In the API this is
+`Activity.multisport` and `ListMultisportLegs` (REST:
+`GET /api/activities/{id}/legs`).
+
+Since 0.8.1 the activity list shows the legs of an event together: one
+block with the sports, the distance and time of the legs, and below it each
+leg as a row in the order it was done. The numbers on the block are those of
+the legs shown, so they leave the transitions out, and a leg that a filter
+leaves alone is a row of its own with a badge. The block is there while the
+list is sorted by date; sorted by distance, duration, elevation or speed,
+each leg is a row where that order puts it. In 0.8.0 the legs were separate
+rows with a badge.
+
+**Whole event**, on the block and on the activity page of each leg, opens
+the page of the event (since 0.8.1). It lists every activity of the event
+in the order it was done, the transitions included, with time, distance and
+elevation of each, and adds them up: distance, total time, moving time and
+elevation gain. Each row leads to its activity. The activity page of a leg
+also names the distance and time of the whole event next to "leg 2 of 3".
 
 The change-over between two legs is an activity of the type **transition**.
 It appears only inside its event: not in the activity list, totals,

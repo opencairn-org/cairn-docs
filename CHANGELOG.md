@@ -6,6 +6,15 @@ ISO-8601. The site version tracks the Cairn release it documents.
 
 ## [Unreleased]
 
+## [0.8.3] — 2026-12-29
+
+A release of the site only; it still documents Cairn core v0.8.1.
+
+### Fixed
+- The menu of small screens (the button at the top left) shows in dark
+  mode. The blur of the navbar kept it within the navbar's height, where it
+  could not be seen.
+
 ## [0.8.2] — 2026-12-29
 
 A release of the site only; it still documents Cairn core v0.8.1.

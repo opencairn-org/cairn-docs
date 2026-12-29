@@ -40,8 +40,17 @@
 }
 
 [data-theme='dark'] .navbar {
-  backdrop-filter: blur(10px);
   border-bottom: 1px solid #1f2c40;
+}
+/* No blur while the menu of small screens is open: an element with a
+   backdrop-filter holds its fixed children inside its own box, which kept
+   the menu within the height of the navbar, where it could not be seen. */
+[data-theme='dark'] .navbar:not(.navbar-sidebar--show) {
+  backdrop-filter: blur(10px);
+}
+/* The menu takes the navbar's colour, which is see-through in dark mode. */
+[data-theme='dark'] .navbar-sidebar {
+  background-color: var(--ifm-background-color);
 }
 
 /* Hero / homepage banner uses the teal gradient. */

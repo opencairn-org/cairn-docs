@@ -6,6 +6,12 @@ ISO-8601. The site version tracks the Cairn release it documents.
 
 ## [Unreleased]
 
+## [0.8.1] — 2026-12-29
+
+Documents Cairn core v0.8.1 (workers and SDKs stay at v0.8.0) and the
+native app cairn-kmp 0.3.2. No snapshot of its own: the pages under `/`
+describe it, the 0.8.0 snapshot stays.
+
 ### Added
 - Release notes for core 0.8.1.
 - Using Cairn → Activities, "Multisport events": the block of an event in

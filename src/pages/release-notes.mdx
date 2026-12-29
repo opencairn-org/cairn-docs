@@ -14,6 +14,30 @@ Since 0.3.0 core and both workers are tagged together. The worker contract
 (`cairn.worker.v1`) changes only with a core minor; a worker needs the same
 `major.minor` as core before 1.0.
 
+## 0.8.1
+
+**2026-12-29** · **Components:** cairn-core v0.8.1 · cairn-provider-strava
+v0.8.0 · cairn-provider-garmin v0.8.0 · [documentation](/) (no snapshot of
+its own)
+
+**Upgrade:** replace the core image. No migration, no configuration change;
+the workers of 0.8.0 stay.
+
+- The activity list shows the legs of a multisport event together: one
+  block with the sports, the distance and time of the legs, and each leg as
+  a row in the order it was done. Before, the legs were separate rows with a
+  badge, newest first. The block is there while the list is sorted by date.
+- A page for a multisport event, under "Whole event" in the list and on the
+  activity page of each leg: every activity of the event in order, the
+  transitions included, with time, distance and elevation of each and what
+  they add up to.
+- The activity page of a leg names the distance and time of the whole event
+  next to "leg 2 of 3".
+
+See [Multisport events](/using-cairn/activities-and-heatmap#multisport-events).
+
+Changelogs: [core](https://github.com/opencairn-org/cairn-core/blob/v0.8.1/CHANGELOG.md)
+
 ## 0.8.0
 
 **2026-12-27** · **Components:** cairn-core v0.8.0 · cairn-provider-strava

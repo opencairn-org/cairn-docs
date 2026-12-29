@@ -64,9 +64,37 @@ The **Record** tab records an activity with the phone's satellite position
   This needs core 0.8.0; against an older server the switch is off.
 - Recording goes on with the display off, through a foreground service with
   a notification, and needs no connection.
-- A finished recording is uploaded as a FIT file at once, or when the server
-  can next be reached. Until the server has confirmed it, it stays on the
-  phone, where it can be sent again, exported or discarded.
+- A finished recording is uploaded as a FIT file, or when the server can
+  next be reached. Until the server has confirmed it, it stays on the phone,
+  where it can be sent again, exported or discarded.
+
+Since 0.3.2:
+
+- **Before the start** the position warms up while the Record tab shows, and
+  the tab says how good it is. It also points out what may spoil a
+  recording, with a way to fix it: notifications switched off, and battery
+  optimisation on phones of makes known to end apps with the display off.
+- **While recording**: pause, resume and lap from the notification, "GPS
+  lost" when no position came for ten seconds, and optionally the display
+  kept on.
+- **Auto-pause** (optional) stops the timer when you stand still and starts
+  it when you move on. **Cues** (optional) each kilometre or mile, spoken
+  with the time, or as a vibration. Both are in the settings under
+  Recording.
+- **Data fields**: choose which values the screen shows and in which order,
+  among them the time, distance and pace of the lap; a table lists the laps
+  so far.
+- **Sensors**: heart rate, cadence and power from Bluetooth Low Energy
+  sensors that follow the standard profiles. Add a sensor on the Record tab;
+  it is used for every recording whenever it is in reach, its values can be
+  shown as data fields and are in the activity file. Android asks for the
+  permission to find and connect nearby devices when you search.
+- **Review before upload**: a finished recording is looked over first. Give
+  it a title, change its sport (when it is of one sport), leave a leg out,
+  cut off the start or the end, or throw it away. Nothing is sent before you save it.
+- **Offline map**: the Record tab saves the map of about 30 km around you on
+  the phone, for recording without a connection.
+- The activity list shows the legs of a multisport event as one entry.
 
 Uploading needs the scope `activities:write`. Whoever signed in with an
 earlier version signs in once more; the Record tab says so and keeps the
@@ -74,7 +102,10 @@ recordings on the phone until then. Core before 0.8.0 stores a recording as
 one activity and drops its laps.
 
 Recording with the display off and its battery use are new in 0.3.0 and
-have seen little use on real phones yet; report what breaks.
+have seen little use on real phones yet; report what breaks. The same holds
+for the Bluetooth sensors, the spoken cues and the battery hint of 0.3.2,
+which were written against the specifications and not yet tried with real
+devices.
 
 ## Compatibility
 
